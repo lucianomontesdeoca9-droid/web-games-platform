@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Game | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="game-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel memory-panel">
+      <div class="game-panel-header">
+        <h1>Memory Game</h1>
+        <div class="memory-actions">
+          <button id="memoryRestartBtn" class="btn btn-secondary" type="button">Restart Game</button>
+          <a href="../index.html#games" class="btn btn-primary">Back to Games</a>
+        </div>
+      </div>
+
+      <div class="memory-info" aria-label="Memory game metrics">
+        <article class="memory-info-card">
+          <p class="memory-info-label">Attempts</p>
+          <p id="memoryAttempts" class="memory-info-value">0</p>
+        </article>
+        <article class="memory-info-card">
+          <p class="memory-info-label">Time</p>
+          <p id="memoryTimer" class="memory-info-value">0s</p>
+        </article>
+        <article class="memory-info-card">
+          <p class="memory-info-label">Pairs Left</p>
+          <p id="memoryPairsLeft" class="memory-info-value">8</p>
+        </article>
+      </div>
+
+      <div id="memoryGrid" class="memory-grid" aria-label="Memory game board" role="grid"></div>
+    </section>
+  </main>
+
+  <div id="memoryWinModal" class="memory-win-overlay" hidden>
+    <div class="memory-win-modal" role="dialog" aria-modal="true" aria-labelledby="memoryWinTitle">
+      <h2 id="memoryWinTitle">Congratulations!</h2>
+      <p id="memoryWinSummary" class="memory-win-text">You completed the board.</p>
+      <div class="memory-win-stats">
+        <p><span class="memory-win-stat-label">Attempts</span><strong id="memoryWinAttempts" class="memory-win-stat-value">0</strong></p>
+        <p><span class="memory-win-stat-label">Time</span><strong id="memoryWinTime" class="memory-win-stat-value">0s</strong></p>
+        <p><span class="memory-win-stat-label">Pairs Completed</span><strong id="memoryWinPairs" class="memory-win-stat-value">0</strong></p>
+        <p><span class="memory-win-stat-label">Score</span><strong id="memoryWinScore" class="memory-win-stat-value">0</strong></p>
+      </div>
+      <div class="memory-win-actions">
+        <button id="memoryPlayAgainBtn" class="btn btn-secondary" type="button">Play Again</button>
+        <a class="btn btn-primary" href="../index.html#games" data-skip-exit-confirm>Back to Games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/game-exit-modal.js" defer></script>
+  <script src="../scripts/games/memory.js" defer></script>
+</body>
+</html>

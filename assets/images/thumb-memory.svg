@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="260" fill="url(#g1)"/>
+  <rect x="36" y="28" width="528" height="204" rx="24" fill="#020617" fill-opacity="0.24"/>
+  <g transform="translate(88 54)">
+    <rect x="0" y="18" width="116" height="116" rx="18" fill="url(#g2)" transform="rotate(-8 58 76)"/>
+    <rect x="148" y="0" width="116" height="116" rx="18" fill="#2563eb" transform="rotate(5 206 58)"/>
+    <rect x="292" y="22" width="116" height="116" rx="18" fill="url(#g2)" transform="rotate(-6 350 80)"/>
+    <circle cx="206" cy="58" r="18" fill="#ffffff" fill-opacity="0.78"/>
+    <path d="M191 44h30v30h-30z" fill="#0f172a" fill-opacity="0.24"/>
+  </g>
+  <text x="42" y="206" font-family="Manrope, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#93c5fd" letter-spacing="1">PRO MATCH</text>
+  <text x="42" y="236" font-family="Manrope, Segoe UI, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">Memory Game</text>
+</svg>

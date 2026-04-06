@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="game-page snake-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel snake-panel snake-layout">
+      <div class="game-panel-header">
+        <h1>Snake</h1>
+        <div class="snake-actions">
+          <button id="snakeRestartBtn" class="btn btn-secondary" type="button">Restart Game</button>
+          <a href="../index.html#games" class="btn btn-primary">Back to Games</a>
+        </div>
+      </div>
+
+      <div class="snake-content-row">
+        <div class="snake-stats" aria-label="Snake game statistics">
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">Score</p>
+            <p id="snakeScore" class="snake-stat-value">
+              <span class="snake-score-number">0</span>
+              <span id="snakeScoreDelta" class="snake-score-delta">+1</span>
+            </p>
+          </article>
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">High Score</p>
+            <p id="snakeHighScore" class="snake-stat-value">0</p>
+          </article>
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">Speed</p>
+            <p id="snakeSpeed" class="snake-stat-value">1.0x</p>
+          </article>
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">Status</p>
+            <p id="snakeStatus" class="snake-stat-value snake-status-value">Ready</p>
+          </article>
+        </div>
+
+        <div class="snake-board-shell">
+          <canvas id="snakeCanvas" width="520" height="520" aria-label="Snake game area"></canvas>
+          <div id="snakeStartOverlay" class="snake-start-overlay">
+            <p class="snake-start-title">Press Arrow Keys to Start</p>
+            <p class="snake-arrow-row">↑ ↓ ← →</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="snakeGameOverOverlay" class="snake-over-overlay" hidden>
+    <div class="snake-over-modal" role="dialog" aria-modal="true" aria-labelledby="snakeGameOverTitle">
+      <h2 id="snakeGameOverTitle">Game Over</h2>
+      <div class="snake-over-stats">
+        <p>Final Score <strong id="snakeFinalScore">0</strong></p>
+        <p>Best Score <strong id="snakeBestScore">0</strong></p>
+        <p>Max Speed <strong id="snakeFinalSpeed">1.0x</strong></p>
+      </div>
+      <div class="snake-over-actions">
+        <button id="snakePlayAgainBtn" class="btn btn-secondary" type="button">Play Again</button>
+        <a href="../index.html#games" class="btn btn-primary" data-skip-exit-confirm>Back to Games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/game-exit-modal.js" defer></script>
+  <script src="../scripts/games/snake.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="game-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel sudoku-panel">
+      <div class="game-panel-header">
+        <h1>Sudoku</h1>
+        <div class="sudoku-actions">
+          <button id="sudokuNewGameBtn" class="btn btn-secondary" type="button">New Game</button>
+          <button id="sudokuSolveBtn" class="btn btn-secondary" type="button">Solve</button>
+          <button id="sudokuCheckBtn" class="btn btn-secondary" type="button">Check</button>
+          <a href="../index.html#games" class="btn btn-primary">Back to Games</a>
+        </div>
+      </div>
+
+      <div class="sudoku-layout">
+        <div class="sudoku-info">
+          <article class="sudoku-info-card">
+            <p class="sudoku-info-label">Difficulty</p>
+            <p id="sudokuDifficulty" class="sudoku-info-value">Easy</p>
+          </article>
+          <article class="sudoku-info-card">
+            <p class="sudoku-info-label">Time</p>
+            <p id="sudokuTimer" class="sudoku-info-value">0s</p>
+          </article>
+          <article class="sudoku-info-card">
+            <p class="sudoku-info-label">Errors</p>
+            <p id="sudokuErrors" class="sudoku-info-value">0</p>
+          </article>
+        </div>
+
+        <div id="sudokuGrid" class="sudoku-grid" aria-label="Sudoku board" role="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/games/sudoku.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reaction Time | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles/main.css"/>
+</head>
+<body class="game-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel">
+      <div class="game-panel-header">
+        <h1>Reaction Time</h1>
+        <button id="reactionRestartBtn" class="btn btn-secondary" type="button">Restart</button>
+      </div>
+      <div class="game-meta">
+        <span>Last Result: <strong id="reactionLast">-</strong></span>
+        <span>Best (lower is better): <strong id="reactionBest">-</strong></span>
+      </div>
+      <div id="reactionBox" class="reaction-box">
+        Click Start and wait for green.
+      </div>
+      <div style="margin-top: 14px; display: flex; gap: 10px;">
+        <button id="reactionStartBtn" class="btn btn-primary" type="button">Start</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/game-exit-modal.js" defer></script>
+  <script src="../scripts/games/reaction.js" defer></script>
+</body>
+</html>

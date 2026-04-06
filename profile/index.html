@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Profile | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body class="profile-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="index.html" class="active">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container page-main profile-main">
+    <section class="profile-hero card-shell">
+      <div id="profileAvatarDisplay" class="profile-avatar" aria-hidden="true"></div>
+      <div class="profile-hero-meta">
+        <h1 id="profileUsernameTitle">Player1</h1>
+        <p>Joined: <strong id="profileJoinDate">-</strong></p>
+        <p>Total Play Time: <strong id="profileTotalPlayTime">0m</strong></p>
+      </div>
+    </section>
+
+    <section class="profile-section">
+      <div class="section-heading">
+        <h2>Player Stats</h2>
+        <p>Your current gaming performance across all games.</p>
+      </div>
+      <div class="profile-stats-grid" aria-label="Player statistics">
+        <article class="snake-stat-card profile-stat-card">
+          <p class="snake-stat-label">Games Played</p>
+          <p id="statGamesPlayed" class="snake-stat-value">0</p>
+        </article>
+        <article class="snake-stat-card profile-stat-card">
+          <p class="snake-stat-label">Best Score</p>
+          <p id="statBestScore" class="snake-stat-value">0</p>
+        </article>
+        <article class="snake-stat-card profile-stat-card">
+          <p class="snake-stat-label">Average Score</p>
+          <p id="statAverageScore" class="snake-stat-value">0</p>
+        </article>
+        <article class="snake-stat-card profile-stat-card">
+          <p class="snake-stat-label">Total Play Time</p>
+          <p id="statTotalPlayTime" class="snake-stat-value">0m</p>
+        </article>
+        <article class="snake-stat-card profile-stat-card">
+          <p class="snake-stat-label">Favorite Game</p>
+          <p id="statFavoriteGame" class="snake-stat-value">-</p>
+        </article>
+        <article class="snake-stat-card profile-stat-card">
+          <p class="snake-stat-label">Achievements Unlocked</p>
+          <p id="statAchievements" class="snake-stat-value">0</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="profile-section profile-columns">
+      <article class="card-shell profile-card">
+        <div class="section-heading profile-card-heading">
+          <h2>Recent Activity</h2>
+          <p>Last 10 sessions.</p>
+        </div>
+        <ul id="recentActivityList" class="activity-list" aria-live="polite"></ul>
+      </article>
+
+      <article class="card-shell profile-card">
+        <div class="section-heading profile-card-heading">
+          <h2>Profile Settings</h2>
+          <p>Customize your account details.</p>
+        </div>
+
+        <form id="profileSettingsForm" class="profile-form">
+          <label class="profile-label" for="profileUsernameInput">Username</label>
+          <input id="profileUsernameInput" class="profile-input" type="text" maxlength="24" required />
+
+          <p class="profile-label avatar-label">Avatar</p>
+          <div id="avatarOptions" class="avatar-options" role="radiogroup" aria-label="Choose avatar">
+            <button class="avatar-option" type="button" data-avatar="avatar-1" aria-label="Gamepad icon" aria-pressed="false"></button>
+            <button class="avatar-option" type="button" data-avatar="avatar-2" aria-label="Snake icon" aria-pressed="false"></button>
+            <button class="avatar-option" type="button" data-avatar="avatar-3" aria-label="Rocket icon" aria-pressed="false"></button>
+            <button class="avatar-option" type="button" data-avatar="avatar-4" aria-label="Target icon" aria-pressed="false"></button>
+            <button class="avatar-option" type="button" data-avatar="avatar-5" aria-label="Lightning icon" aria-pressed="false"></button>
+            <button class="avatar-option" type="button" data-avatar="avatar-6" aria-label="Brain icon" aria-pressed="false"></button>
+          </div>
+
+          <label class="profile-label" for="profileAvatarUpload">Avatar Image</label>
+          <input id="profileAvatarUpload" class="profile-input profile-upload-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+          <p id="profileAvatarFileName" class="profile-upload-file-name" aria-live="polite">No file selected.</p>
+          <p class="profile-upload-note">Upload a custom avatar image (PNG, JPG, WEBP or SVG).</p>
+
+          <label class="profile-label" for="profileThemeSelect">Preferred Theme</label>
+          <select id="profileThemeSelect" class="profile-input">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+
+          <div class="profile-actions">
+            <button class="btn btn-primary" type="submit">Save Profile</button>
+          </div>
+          <p id="profileSaveStatus" class="profile-save-status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="profile.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#games">Games</a></li>
+        <li><a href="leaderboard.html" class="active">Leaderboard</a></li>
+        <li><a href="profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container page-main">
+    <section class="section-heading">
+      <h1>Leaderboard</h1>
+      <p>Best scores and recent results across all games.</p>
+    </section>
+
+    <section class="panel">
+      <table class="leaderboard-table" aria-label="Leaderboard table">
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Best Score</th>
+            <th>Last Score</th>
+            <th>Games Played</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <div class="panel-actions">
+        <button id="resetLeaderboardBtn" class="btn btn-secondary" type="button">Reset Scores</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="scripts/app.js" defer></script>
+  <script src="scripts/ui.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260">
+  <defs>
+    <linearGradient id="ag1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="260" fill="url(#ag1)"/>
+  <rect x="36" y="28" width="528" height="204" rx="24" fill="#020617" fill-opacity="0.2"/>
+  <g transform="translate(190 18)">
+    <circle cx="110" cy="110" r="76" fill="#dbeafe"/>
+    <circle cx="110" cy="110" r="58" fill="#93c5fd"/>
+    <circle cx="110" cy="110" r="38" fill="#38bdf8"/>
+    <circle cx="110" cy="110" r="18" fill="#1d4ed8"/>
+    <circle cx="110" cy="110" r="6" fill="#ffffff"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.9">
+    <line x1="300" y1="20" x2="300" y2="56"/>
+    <line x1="300" y1="204" x2="300" y2="240"/>
+    <line x1="212" y1="130" x2="176" y2="130"/>
+    <line x1="388" y1="130" x2="424" y2="130"/>
+  </g>
+  <text x="42" y="206" font-family="Manrope, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#93c5fd" letter-spacing="1">HIGH ACCURACY</text>
+  <text x="42" y="236" font-family="Manrope, Segoe UI, sans-serif" font-size="34" font-weight="800" fill="#dbeafe">Aim Trainer</text>
+</svg>

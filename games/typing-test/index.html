@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Speed Test | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles/main.css" />
+  <link rel="stylesheet" href="typing.css" />
+</head>
+<body class="game-page typing-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../index.html#games" class="active">Games</a></li>
+        <li><a href="../../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel typing-panel">
+      <div class="game-panel-header">
+        <h1>Typing Speed Test</h1>
+        <div class="typing-actions">
+          <button id="typingStartBtn" class="btn btn-primary" type="button">Start Test</button>
+          <button id="typingRestartBtn" class="btn btn-secondary" type="button">Restart</button>
+          <a class="btn btn-secondary" href="../../index.html#games">Back to Games</a>
+        </div>
+      </div>
+
+      <div class="typing-layout">
+        <aside class="typing-stats" aria-label="Typing test stats">
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">WPM</p>
+            <p id="typingWpm" class="snake-stat-value">0</p>
+          </article>
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">Accuracy</p>
+            <p id="typingAccuracy" class="snake-stat-value">100%</p>
+          </article>
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">Time Left</p>
+            <p id="typingTimeLeft" class="snake-stat-value">60s</p>
+          </article>
+          <article class="snake-stat-card">
+            <p class="snake-stat-label">Errors</p>
+            <p id="typingErrors" class="snake-stat-value">0</p>
+          </article>
+        </aside>
+
+        <section class="typing-main" aria-label="Typing area">
+          <div class="typing-progress" aria-hidden="true">
+            <div id="typingProgressBar" class="typing-progress-bar"></div>
+          </div>
+          <p id="typingHint" class="typing-hint">Press Start Test to load a paragraph and begin.</p>
+          <div id="typingText" class="typing-text" aria-live="polite"></div>
+          <textarea
+            id="typingInput"
+            class="typing-input"
+            placeholder="Start the test and type here..."
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            disabled
+          ></textarea>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="typingResultOverlay" class="typing-result-overlay" hidden>
+    <div class="typing-result-modal" role="dialog" aria-modal="true" aria-labelledby="typingResultTitle">
+      <h2 id="typingResultTitle">Typing Test Complete</h2>
+      <div class="typing-result-stats">
+        <p>WPM <strong id="typingResultWpm">0</strong></p>
+        <p>Accuracy <strong id="typingResultAccuracy">0%</strong></p>
+        <p>Total Characters <strong id="typingResultChars">0</strong></p>
+        <p>Errors <strong id="typingResultErrors">0</strong></p>
+      </div>
+      <div class="typing-result-actions">
+        <button id="typingPlayAgainBtn" class="btn btn-secondary" type="button">Play Again</button>
+        <a class="btn btn-primary" href="../../index.html#games" data-skip-exit-confirm>Back to Games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../../scripts/app.js" defer></script>
+  <script src="../../scripts/game-exit-modal.js" defer></script>
+  <script src="typing.js" defer></script>
+</body>
+</html>

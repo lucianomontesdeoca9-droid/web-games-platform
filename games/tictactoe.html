@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic Tac Toe | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../styles/main.css"/>
+</head>
+<body class="game-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel ttt-panel">
+      <div class="game-panel-header">
+        <h1>Tic Tac Toe</h1>
+        <button id="tttRestartBtn" class="btn btn-secondary" type="button">Restart</button>
+      </div>
+      <div class="ttt-layout">
+        <aside class="ttt-sidebar">
+          <div class="ttt-mode-control" role="group" aria-label="Game mode">
+            <p class="ttt-mode-title">Choose mode</p>
+            <div id="tttModePicker" class="ttt-mode-picker">
+              <button class="ttt-mode-button active" type="button" data-mode="pvp" aria-pressed="true">Player vs Player</button>
+              <button class="ttt-mode-button" type="button" data-mode="ai" aria-pressed="false">Player vs AI</button>
+            </div>
+          </div>
+
+          <div id="tttDifficultyControl" class="ttt-mode-control ttt-difficulty-control" role="group" aria-label="AI difficulty">
+            <p class="ttt-mode-title">AI Difficulty</p>
+            <div id="tttDifficultyPicker" class="ttt-mode-picker ttt-difficulty-picker">
+              <button class="ttt-mode-button" type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+              <button class="ttt-mode-button" type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
+              <button class="ttt-mode-button" type="button" data-difficulty="hard" aria-pressed="true">Hard</button>
+            </div>
+          </div>
+
+          <div class="game-meta ttt-info">
+            <span class="ttt-info-item">Turn: <strong id="tttTurn">X</strong></span>
+            <span id="tttXInfo" class="ttt-info-item">X Wins: <strong id="tttXScore">0</strong></span>
+            <span id="tttOInfo" class="ttt-info-item"><span id="tttOLabel">O Wins</span>: <strong id="tttOScore">0</strong></span>
+          </div>
+
+          <p id="tttStatus" class="ttt-status" aria-live="polite">Player X starts.</p>
+        </aside>
+
+        <div id="tttGrid" class="tictactoe-grid" role="grid" aria-label="Tic tac toe board"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="tttResultModal" class="ttt-modal-overlay" hidden>
+    <div class="ttt-modal" role="dialog" aria-modal="true" aria-labelledby="tttResultTitle">
+      <h2 id="tttResultTitle">Player X Wins!</h2>
+      <p id="tttResultText">Great round. Ready for another one?</p>
+      <div class="ttt-modal-actions">
+        <button id="tttPlayAgainBtn" class="btn btn-primary" type="button">Play Again</button>
+        <a href="../index.html#games" class="btn btn-secondary" data-skip-exit-confirm>Back to Games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/game-exit-modal.js" defer></script>
+  <script src="../scripts/games/tictactoe.js" defer></script>
+</body>
+</html>

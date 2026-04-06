@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aim Trainer | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="game-page aim-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel aim-panel">
+      <div class="game-panel-header">
+        <h1>Aim Trainer</h1>
+        <div class="aim-actions">
+          <button id="aimStartBtn" class="btn btn-primary" type="button">Start Game</button>
+          <button id="aimRestartBtn" class="btn btn-secondary" type="button">Restart</button>
+          <a href="../index.html#games" class="btn btn-secondary">Back to Games</a>
+        </div>
+      </div>
+
+      <div class="snake-stats aim-stats" aria-label="Aim Trainer stats">
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Score</p>
+          <p id="aimScore" class="snake-stat-value">0</p>
+        </article>
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Accuracy</p>
+          <p id="aimAccuracy" class="snake-stat-value">0%</p>
+        </article>
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Time Left</p>
+          <p id="aimTimeLeft" class="snake-stat-value">30s</p>
+        </article>
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Avg Reaction</p>
+          <p id="aimAvgReaction" class="snake-stat-value">0 ms</p>
+        </article>
+      </div>
+
+      <div id="aimArea" class="aim-area" aria-label="Aim Trainer play area">
+        <p id="aimHint" class="aim-hint">Press Start Game to begin.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="aimOverOverlay" class="aim-over-overlay" hidden>
+    <div class="aim-over-modal" role="dialog" aria-modal="true" aria-labelledby="aimOverTitle">
+      <h2 id="aimOverTitle">Session Complete</h2>
+      <div class="aim-over-stats">
+        <p>Final Score <strong id="aimFinalScore">0</strong></p>
+        <p>Accuracy <strong id="aimFinalAccuracy">0%</strong></p>
+        <p>Targets Hit <strong id="aimFinalHits">0</strong></p>
+      </div>
+      <div class="aim-over-actions">
+        <button id="aimPlayAgainBtn" class="btn btn-secondary" type="button">Play Again</button>
+        <a href="../index.html#games" class="btn btn-primary" data-skip-exit-confirm>Back to Games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/game-exit-modal.js" defer></script>
+  <script src="../scripts/games/aimtrainer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Play classic browser games, track your records, and improve your skills with a fast and clean web games platform."/>
+  <meta property="og:title" content="Web Games Platform"/>
+  <meta property="og:description" content="Play classic browser games, save your scores, and compete with your own best results."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="./index.html"/>
+  <meta property="og:image" content="assets/images/social-preview.svg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Web Games Platform"/>
+  <meta name="twitter:description" content="Classic browser games with score tracking and player stats."/>
+  <meta name="twitter:image" content="assets/images/social-preview.svg"/>
+  <title>Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles/main.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="hero-kicker">Classic Browser Entertainment</p>
+        <h1>Play Classic Browser Games</h1>
+        <p class="hero-subtitle">A collection of browser games with personal records, activity tracking, and quick sessions.</p>
+        <div class="hero-actions">
+          <button id="exploreBtn" class="btn btn-primary">Explore Games</button>
+          <a class="btn btn-secondary" href="leaderboard.html">View Leaderboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="player-overview-section container" aria-labelledby="playerOverviewTitle">
+      <div class="section-heading">
+        <h2 id="playerOverviewTitle">Your Progress</h2>
+        <p>Quick summary of your profile, performance, and recent game activity.</p>
+      </div>
+      <div class="player-overview-grid">
+        <article class="player-card player-card-highlight" aria-live="polite">
+          <p class="player-card-label">Player</p>
+          <h3 id="playerOverviewName" class="player-card-title">Player1</h3>
+          <p id="playerOverviewJoinDate" class="player-card-meta">Joined today</p>
+        </article>
+
+        <article class="player-card">
+          <p class="player-card-label">Games Played</p>
+          <p id="playerOverviewGamesPlayed" class="player-card-value">0</p>
+        </article>
+
+        <article class="player-card">
+          <p class="player-card-label">Best Score</p>
+          <p id="playerOverviewBestScore" class="player-card-value">0</p>
+        </article>
+
+        <article class="player-card">
+          <p class="player-card-label">Favorite Game</p>
+          <p id="playerOverviewFavorite" class="player-card-value">-</p>
+        </article>
+
+        <article class="player-card">
+          <p class="player-card-label">Daily Streak</p>
+          <p id="playerOverviewStreak" class="player-card-value">0 days</p>
+        </article>
+      </div>
+      <div class="player-overview-activity panel">
+        <h3>Recent Activity</h3>
+        <ul id="playerOverviewActivity" class="activity-list"></ul>
+      </div>
+    </section>
+
+    <section class="top-games-section container" aria-labelledby="topGamesTitle">
+      <div class="section-heading">
+        <h2 id="topGamesTitle">Top 3 Today</h2>
+        <p>Most competitive results from your current leaderboard snapshot.</p>
+      </div>
+      <div class="panel top-games-panel">
+        <ol id="homeTopGamesList" class="top-games-list"></ol>
+      </div>
+    </section>
+
+    <section class="quick-play-section container" aria-labelledby="quickPlayTitle">
+      <div class="section-heading">
+        <h2 id="quickPlayTitle">Continue Playing</h2>
+        <p>Jump back into your most recent game session.</p>
+      </div>
+      <div class="panel quick-play-panel">
+        <p id="lastPlayedText" class="quick-play-text">No recent game found yet.</p>
+        <a id="lastPlayedLink" class="btn btn-primary quick-play-btn" href="#games" aria-disabled="true">Start With Any Game</a>
+      </div>
+    </section>
+
+    <section class="recommendations-section container" aria-labelledby="homeRecommendationsTitle">
+      <div class="section-heading">
+        <h2 id="homeRecommendationsTitle">You May Like</h2>
+        <p>Recommendations based on the games you play most.</p>
+      </div>
+      <div class="panel recommendations-panel">
+        <ul id="homeRecommendationsList" class="home-recommendations-list"></ul>
+      </div>
+    </section>
+
+    <section id="games" class="games-section container">
+      <div class="section-heading">
+        <h2>Games</h2>
+        <p>Simple mechanics, clean interface, and fast gameplay.</p>
+      </div>
+      <div class="games-filter" role="group" aria-label="Filter games by difficulty">
+        <button type="button" class="games-filter-btn active" data-filter="all">All</button>
+        <button type="button" class="games-filter-btn" data-filter="easy">Easy</button>
+        <button type="button" class="games-filter-btn" data-filter="medium">Medium</button>
+        <button type="button" class="games-filter-btn" data-filter="hard">Hard</button>
+      </div>
+      <div class="game-grid">
+        <article class="game-card" data-difficulty="easy">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-memory.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Memory Game</h3>
+            <p>Flip cards, match pairs, and finish in the fewest attempts.</p>
+            <ul class="game-meta-list" aria-label="Memory Game details">
+              <li>Difficulty: Easy</li>
+              <li>Duration: 2-4 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/memory.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="medium">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-snake.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Snake</h3>
+            <p>Use arrow keys to collect food and survive as speed increases.</p>
+            <ul class="game-meta-list" aria-label="Snake details">
+              <li>Difficulty: Medium</li>
+              <li>Duration: 2-8 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/snake.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="easy">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-tictactoe.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Tic Tac Toe</h3>
+            <p>Two-player classic with win detection and quick rematches.</p>
+            <ul class="game-meta-list" aria-label="Tic Tac Toe details">
+              <li>Difficulty: Easy</li>
+              <li>Duration: 1-3 min</li>
+              <li>Mode: PvP / Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/tictactoe.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="easy">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-reaction.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Reaction Time</h3>
+            <p>Wait for the signal, click fast, and track your best response time.</p>
+            <ul class="game-meta-list" aria-label="Reaction Time details">
+              <li>Difficulty: Easy</li>
+              <li>Duration: 1-2 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/reaction.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="medium">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-breakout.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Breakout</h3>
+            <p>Bounce the ball, break every brick, and survive through faster levels.</p>
+            <ul class="game-meta-list" aria-label="Breakout details">
+              <li>Difficulty: Medium</li>
+              <li>Duration: 3-8 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/breakout.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="medium">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-aimtrainer.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Aim Trainer</h3>
+            <p>Hit targets fast, improve precision, and push your best score in 30 seconds.</p>
+            <ul class="game-meta-list" aria-label="Aim Trainer details">
+              <li>Difficulty: Medium</li>
+              <li>Duration: 1-3 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/aimtrainer.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="medium">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-typing.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Typing Speed Test</h3>
+            <p>Type quickly with precision, track WPM, and improve your consistency under time pressure.</p>
+            <ul class="game-meta-list" aria-label="Typing Speed Test details">
+              <li>Difficulty: Medium</li>
+              <li>Duration: 1-2 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/typing-test/index.html">Play</a>
+          </div>
+        </article>
+
+        <article class="game-card" data-difficulty="hard">
+          <div class="game-image" aria-hidden="true">
+            <img src="assets/images/thumb-sudoku.svg" alt="" loading="lazy" decoding="async"/>
+          </div>
+          <div class="game-body">
+            <h3>Sudoku</h3>
+            <p>Fill the 9x9 grid with numbers 1-9, no repeats in rows, columns, or 3x3 boxes.</p>
+            <ul class="game-meta-list" aria-label="Sudoku details">
+              <li>Difficulty: Hard</li>
+              <li>Duration: 5-15 min</li>
+              <li>Mode: Solo</li>
+            </ul>
+            <a class="btn btn-secondary" href="games/sudoku.html">Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="footer-logo" href="index.html">Web Games Platform</a>
+          <p class="footer-tagline">Classic browser games with score tracking and personal records.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h4 class="footer-nav-title">Explore</h4>
+          <ul class="footer-nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#games">Games</a></li>
+            <li><a href="leaderboard.html">Leaderboard</a></li>
+            <li><a href="profile/index.html">Profile</a></li>
+          </ul>
+        </nav>
+        <div class="footer-social-col">
+          <h4 class="footer-nav-title">Connect</h4>
+          <div class="social-links" aria-label="Social links">
+            <a href="https://www.linkedin.com/in/luciano-montes-de-oca-6b201a30a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.5 8h4V23h-4V8zm7 0h3.84v2.05h.05c.53-1.01 1.84-2.08 3.8-2.08C19.2 7.97 21 10.15 21 14.2V23h-4v-7.64c0-1.82-.03-4.16-2.53-4.16-2.54 0-2.93 1.98-2.93 4.03V23h-4V8z"/>
+              </svg>
+            </a>
+            <a href="https://github.com/lucianomontesdeoca9-droid" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.29 9.43 7.86 10.96.58.11.79-.25.79-.56 0-.28-.01-1.03-.02-2.01-3.2.7-3.88-1.54-3.88-1.54-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.95.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.18 1.18a11.07 11.07 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.6.23 2.78.11 3.07.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.77 1.06.77 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Web Games Platform</p>
+        <p class="footer-stack">Built with HTML, CSS, JavaScript &amp; TypeScript</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTopBtn" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <span class="back-to-top-icon" aria-hidden="true">&uarr;</span>
+  </button>
+
+  <script src="scripts/app.js" defer></script>
+  <script src="scripts/ui.js" defer></script>
+</body>
+</html>

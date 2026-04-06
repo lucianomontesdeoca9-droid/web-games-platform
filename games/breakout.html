@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breakout | Web Games Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body class="game-page breakout-page">
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="logo" href="../index.html">Web Games Platform</a>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#games" class="active">Games</a></li>
+        <li><a href="../leaderboard.html">Leaderboard</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container game-shell">
+    <section class="game-panel breakout-panel">
+      <div class="game-panel-header">
+        <h1>Breakout</h1>
+        <div class="breakout-actions">
+          <button id="breakoutStartBtn" class="btn btn-primary" type="button">Start Game</button>
+          <button id="breakoutRestartBtn" class="btn btn-secondary" type="button">Restart Game</button>
+          <a href="../index.html#games" class="btn btn-primary">Back to Games</a>
+        </div>
+      </div>
+
+      <div class="snake-stats breakout-stats" aria-label="Breakout game statistics">
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Score</p>
+          <p id="breakoutScore" class="snake-stat-value">0</p>
+        </article>
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">High Score</p>
+          <p id="breakoutHighScore" class="snake-stat-value">0</p>
+        </article>
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Lives</p>
+          <p id="breakoutLives" class="snake-stat-value">3</p>
+        </article>
+        <article class="snake-stat-card">
+          <p class="snake-stat-label">Level</p>
+          <p id="breakoutLevel" class="snake-stat-value">1</p>
+        </article>
+      </div>
+
+      <div class="breakout-canvas-shell">
+        <canvas id="breakoutCanvas" width="600" height="400" aria-label="Breakout game area"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <div id="breakoutLevelOverlay" class="breakout-level-overlay" hidden>
+    <div class="breakout-level-modal" role="dialog" aria-modal="true" aria-labelledby="breakoutLevelTitle">
+      <h2 id="breakoutLevelTitle">Level Complete</h2>
+      <p id="breakoutLevelText">Get ready for level 2.</p>
+      <div class="breakout-level-actions">
+        <button id="breakoutNextLevelBtn" class="btn btn-primary" type="button">Start Next Level</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="breakoutGameOverOverlay" class="breakout-over-overlay" hidden>
+    <div class="breakout-over-modal" role="dialog" aria-modal="true" aria-labelledby="breakoutGameOverTitle">
+      <h2 id="breakoutGameOverTitle">Game Over</h2>
+      <div class="breakout-over-stats">
+        <p>Final Score <strong id="breakoutFinalScore">0</strong></p>
+        <p>Level Reached <strong id="breakoutFinalLevel">1</strong></p>
+      </div>
+      <div class="breakout-over-actions">
+        <button id="breakoutPlayAgainBtn" class="btn btn-secondary" type="button">Play Again</button>
+        <a href="../index.html#games" class="btn btn-primary" data-skip-exit-confirm>Back to Games</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with HTML, CSS, JavaScript and TypeScript</p>
+    </div>
+  </footer>
+
+  <script src="../scripts/app.js" defer></script>
+  <script src="../scripts/game-exit-modal.js" defer></script>
+  <script src="../scripts/games/breakout.js" defer></script>
+</body>
+</html>
